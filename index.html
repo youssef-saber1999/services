@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="no-js">
 <head>
-<script>document.documentElement.className="js";</script>
+
+<script>(function(){var L="ar",O="en/";try{var s=localStorage.getItem("ys_lang");if(s&&s!==L&&!sessionStorage.getItem("ys_lang_go")){sessionStorage.setItem("ys_lang_go","1");location.replace(O);return;}sessionStorage.removeItem("ys_lang_go");}catch(e){}
+document.addEventListener("click",function(ev){var a=ev.target.closest?ev.target.closest("[data-lang]"):null;if(a){try{localStorage.setItem("ys_lang",a.getAttribute("data-lang"));}catch(e){}}});})();</script><script>document.documentElement.className="js";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>يوسف صابر | أتمتة سير العمل ومساعدين AI ولوحات بيانات</title>
@@ -9,6 +11,9 @@
 <meta name="author" content="يوسف صابر">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://youssef-saber1999.github.io/services/">
+<link rel="alternate" hreflang="ar" href="https://youssef-saber1999.github.io/services/">
+<link rel="alternate" hreflang="en" href="https://youssef-saber1999.github.io/services/en/">
+<link rel="alternate" hreflang="x-default" href="https://youssef-saber1999.github.io/services/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
@@ -326,6 +331,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
 .tg-side{display:flex; flex-direction:column; gap:16px}
 .tg-side p{margin:0; color:var(--muted); font-size:.94rem; line-height:1.8; max-width:52ch}
 @media (max-width:760px){.tggrid{grid-template-columns:1fr; gap:16px; align-items:start}}
+
+/* ---------- language toggle ---------- */
+.langbtn{display:inline-flex; align-items:center; justify-content:center; min-width:46px; height:36px; padding:0 11px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font-size:.85rem; font-weight:600; letter-spacing:.03em; text-decoration:none; white-space:nowrap}
+.langbtn:hover{text-decoration:none; border-color:var(--accent); color:var(--accent)}
+/* ---------- book a call ---------- */
+.bookform{margin-top:24px; display:grid; gap:14px; max-width:560px}
+.bookform .fld{display:block}
+.bookform label{display:block; font-size:.9rem; color:var(--muted); margin-bottom:6px}
+.bookform input{width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font:inherit; font-size:.95rem}
+.bookform input:focus{outline:2px solid var(--accent-soft); border-color:var(--accent)}
+.bookform .btn{justify-self:start; margin-top:4px; cursor:pointer}
+.bookform .hint{margin:0; font-size:.88rem; color:var(--muted)}
+.bookform .hint.err{color:#a3321f}
+.bookform a{text-decoration:underline}
+@media (max-width:760px){.bookform{max-width:none}}
 </style>
 </head>
 <body>
@@ -342,6 +362,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
       <a href="#faq">أسئلة</a>
       <a href="#contact">تواصل</a>
     </nav>
+    <a class="langbtn" href="en/" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
     <button class="navtoggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="فتح القائمة"><span></span><span></span><span></span></button>
     <nav class="mnav" id="mobileNav" aria-label="أقسام الموقع" hidden>
       <a href="#services">الخدمات</a>
@@ -688,6 +709,30 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
   </div>
 </section>
 
+<section id="book">
+  <div class="wrap">
+    <span class="eyebrow">احجز مكالمة</span>
+    <h2>مكالمة قصيرة، والرسالة بتوصلني مكتوبة.</h2>
+    <p class="sub">اكتب اسمك، والمهمة في سطر، والوقت اللي يناسبك. الرسالة بتتفتح على واتساب جاهزة، وأرد عليك بتأكيد الميعاد.</p>
+    <form class="bookform" id="bookForm" novalidate>
+      <div class="fld">
+        <label for="bkName">الاسم</label>
+        <input id="bkName" type="text" autocomplete="name" placeholder="اسمك" required>
+      </div>
+      <div class="fld">
+        <label for="bkNeed">المهمة في سطر</label>
+        <input id="bkNeed" type="text" placeholder="تنبيه على واتساب لما يوصل طلب جديد" required>
+      </div>
+      <div class="fld">
+        <label for="bkWhen">الوقت اللي يناسبك</label>
+        <input id="bkWhen" type="text" placeholder="أي يوم من ٦ لـ ٩ بالليل">
+      </div>
+      <button class="btn btn-primary" type="submit">افتح واتساب والرسالة جاهزة</button>
+      <p class="hint" id="bookHint">محتاج توضيح؟ <a href="https://wa.me/201226664407" target="_blank" rel="noopener">كلمني على واتساب على طول</a>.</p>
+    </form>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap">
     <span class="eyebrow">أسئلة شائعة</span>
@@ -759,6 +804,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
       <p>ابعتلي على واتساب واكتب في سطرين إيه اللي بتعمله بإيدك كل يوم. أنا برد بسؤالين لو محتاج توضيح، وبقولك بصراحة لو أقدر أساعد أو لأ.</p>
       <div class="cta">
         <a class="btn btn-primary" href="https://wa.me/201226664407?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9.%0A%D8%A7%D9%84%D9%85%D9%87%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%8A%20%D8%B9%D9%86%D8%AF%D9%8A%3A%20" target="_blank" rel="noopener">كلمني على واتساب</a>
+        <a class="btn btn-ghost" href="#book">احجز مكالمة</a>
         <a class="btn btn-ghost" href="mailto:youssef.saber1999@gmail.com?subject=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9">ابعت إيميل</a>
       </div>
       <p class="mail">أو راسلني على <a href="mailto:youssef.saber1999@gmail.com">youssef.saber1999@gmail.com</a></p>
@@ -994,5 +1040,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
   <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 0 16 8 8 0 0 1-4.2-1.2l-.4-.2-2.5.7.7-2.4-.2-.4A8 8 0 0 1 12 4Zm-3.1 4.3c-.2 0-.5.1-.7.4-.3.3-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.5 2.4 3.7 3.3 1.8.7 2.2.6 2.6.6.4 0 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3l-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-.9-.3-1.7-1-.6-.6-1-1.2-1.1-1.4-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3 0-.5l-.6-1.5c-.2-.4-.3-.4-.5-.4Z"/></svg>
   كلمني على واتساب
 </a>
+<script>
+(function(){
+  var f=document.getElementById('bookForm');
+  if(!f)return;
+  var WA='201226664407';
+  var L={"greet":"السلام عليكم يوسف، عايز أحجز مكالمة.","name":"الاسم","need":"المهمة","when":"الوقت المناسب"};
+  var hint=document.getElementById('bookHint');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('bkName'), nd=document.getElementById('bkNeed'), w=document.getElementById('bkWhen');
+    var nv=n.value.trim(), ndv=nd.value.trim(), wv=w.value.trim();
+    if(!nv){n.focus(); return;}
+    if(!ndv){nd.focus(); return;}
+    var lines=[L.greet, L.name+': '+nv, L.need+': '+ndv];
+    if(wv)lines.push(L.when+': '+wv);
+    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+  });
+})();
+</script>
 </body>
 </html>
