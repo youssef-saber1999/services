@@ -380,6 +380,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
 .tgmsg-h{font-weight:700; color:#fff; margin-top:12px}
 .tgmsg-in p.tgmsg-h:first-child{margin-top:0}
 .small{font-size:.82rem; margin-top:10px}
+
+@media (max-width:900px){
+  .work.featured>.col{display:contents}
+  .work.featured>.col>.head{order:1}
+  .work.featured>.col>h3{order:2}
+  .work.featured>.shot{order:3; margin:14px 0 0}
+  .work.featured>.col>.fold{order:4}
+  .work.featured>.col>.note{order:5; margin-top:12px; padding-top:0}
+  .work.featured>.col>.want{order:6}
+}
+@media (max-width:760px){
+  .work:not(.featured)>.col{display:contents}
+  .work:not(.featured)>.col>.head{order:1}
+  .work:not(.featured)>.col>h3{order:2}
+  .work:not(.featured)>.shot{order:3; margin:14px 0 0}
+  .work:not(.featured)>.col>.fold{order:4}
+  .work:not(.featured)>.col>.note{order:5; margin-top:12px; padding-top:0}
+  .work:not(.featured)>.col>.want{order:6}
+}
 </style>
 </head>
 <body>
@@ -533,8 +552,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
             <div><dt>What I built</dt><dd>An n8n workflow that takes a WhatsApp message by voice or text, reads the order, writes it as a row in Google Sheets, alerts the business owner on WhatsApp, and replies to the customer with their order details.</dd></div>
             <div><dt>How it works</dt><dd>The message arrives through the WhatsApp Cloud API, the workflow pulls out the items, quantity and address, writes the row in the sheet, sends the order to the business owner, and the reply goes back to the customer on the same path.</dd></div>
           </dl>
+                    <p class="note">It needs a WhatsApp Business number, a Google account and a model key — all set up during configuration.</p>
           </details>
-          <p class="note">It needs a WhatsApp Business number, a Google account and a model key — all set up during configuration.</p>
           <a class="btn btn-primary want" href="https://wa.me/201226664407?text=Hi%20Youssef%2C%20I%20saw%20%E2%80%9Cthe%20WhatsApp%20bot%20for%20replies%20and%20orders%E2%80%9D%20on%20your%20site%20and%20I%20would%20like%20something%20like%20it." target="_blank" rel="noopener">Want something like this?</a>
         </div>
         <figure class="shot">
@@ -555,8 +574,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
             <div><dt>What I built</dt><dd>A workflow that takes an invoice as a PDF or an image, reads it, and records the supplier, amount, tax, category and notes in the accounts sheet.</dd></div>
             <div><dt>How it works</dt><dd>The invoice is uploaded through a form, the workflow reads it and turns it into a row in the sheet, in Arabic or English, and any unclear document gets a note instead of a guess.</dd></div>
           </dl>
+                    <p class="note">It needs a Google account and a model key, and the columns and categories are set up around the client's business.</p>
           </details>
-          <p class="note">It needs a Google account and a model key, and the columns and categories are set up around the client's business.</p>
           <a class="btn btn-primary want" href="https://wa.me/201226664407?text=Hi%20Youssef%2C%20I%20saw%20%E2%80%9Cthe%20invoice%20reader%E2%80%9D%20on%20your%20site%20and%20I%20would%20like%20something%20like%20it." target="_blank" rel="noopener">Want something like this?</a>
         </div>
         <figure class="shot">
@@ -577,8 +596,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
             <div><dt>What I built</dt><dd>A Telegram bot that answers by voice and text, drafts emails, reads the calendar, and saves tasks and reminders to a sheet.</dd></div>
             <div><dt>How it works</dt><dd>It reads the request, calls the tools it needs, and works inside limits: no sending, no deleting, and any calendar event only after an explicit yes.</dd></div>
           </dl>
+                    <p class="note">A personal tool — running on a private server.</p>
           </details>
-          <p class="note">A personal tool — running on a private server.</p>
           <a class="btn btn-primary want" href="https://wa.me/201226664407?text=Hi%20Youssef%2C%20I%20saw%20%E2%80%9Cthe%20personal%20assistant%20on%20Telegram%E2%80%9D%20on%20your%20site%20and%20I%20would%20like%20something%20like%20it." target="_blank" rel="noopener">Want something like this?</a>
         </div>
         <div class="tgcol">
