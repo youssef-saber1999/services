@@ -88,7 +88,7 @@ h2{font-size:clamp(1.4rem,4.2vw,2.05rem)}
 .sub{margin-top:12px; color:var(--muted); max-width:62ch}
 
 /* ---------- services ---------- */
-.cards3{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); margin-top:32px}
+.cards3{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); margin-top:32px}
 .svc{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
 .svc .num{font-size:.8rem; font-weight:700; color:var(--accent); letter-spacing:.06em}
 .svc h3{font-size:1.22rem; margin-top:8px}
@@ -98,13 +98,13 @@ h2{font-size:clamp(1.4rem,4.2vw,2.05rem)}
 .three dt{font-size:.8rem; font-weight:700; color:var(--accent-dark)}
 .three dd{margin:0; font-size:.95rem; color:#2b323c}
 
-.mini{margin-top:26px; display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.mini{margin-top:26px; display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
 .mini div{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
 .mini h4{font-size:1rem}
 .mini p{margin-top:5px; font-size:.88rem; color:var(--muted); line-height:1.65}
 
 /* ---------- work ---------- */
-.works{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); margin-top:32px}
+.works{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr)); margin-top:32px}
 .work{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px; display:flex; flex-direction:column}
 .tag{display:inline-block; font-size:.75rem; font-weight:700; color:var(--accent-dark); background:var(--accent-soft); border-radius:999px; padding:4px 11px; width:fit-content}
 .work h3{font-size:1.15rem; margin-top:12px}
@@ -116,14 +116,14 @@ h2{font-size:clamp(1.4rem,4.2vw,2.05rem)}
 .work .note{margin-top:auto; padding-top:16px; font-size:.82rem; color:var(--muted)}
 
 /* ---------- process ---------- */
-.steps{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); margin-top:32px; counter-reset:s}
+.steps{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr)); margin-top:32px; counter-reset:s}
 .step{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px}
 .step .n{width:34px; height:34px; border-radius:50%; background:var(--accent-soft); color:var(--accent-dark); font-weight:700; display:grid; place-items:center; font-size:.95rem}
 .step h3{font-size:1.05rem; margin-top:12px}
 .step p{margin-top:6px; font-size:.92rem; color:var(--muted)}
 
 /* ---------- packages ---------- */
-.plans{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); margin-top:32px; align-items:start}
+.plans{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); margin-top:32px; align-items:start}
 .plan{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px}
 .plan.mid{border-color:var(--accent); box-shadow:0 1px 0 var(--accent)}
 .plan h3{font-size:1.18rem}
