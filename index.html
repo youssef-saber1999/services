@@ -346,6 +346,36 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
 .bookform .hint.err{color:#a3321f}
 .bookform a{text-decoration:underline}
 @media (max-width:760px){.bookform{max-width:none}}
+
+/* ---------- works: project rows ---------- */
+.work.featured{grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,430px); gap:26px; align-items:start}
+.work.featured.narrow{grid-template-columns:minmax(0,1fr) minmax(0,330px)}
+.work.featured .col{display:flex; flex-direction:column; min-width:0}
+.work.featured h3{margin-top:12px}
+.head{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.tpl{display:inline-block; font-size:.72rem; font-weight:700; color:#7a4d00; background:#fdf0d5; border:1px solid #eedcb0; border-radius:999px; padding:4px 10px}
+.work .shot{margin:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff}
+.work .shot img{display:block; width:100%; height:auto}
+.work .shot figcaption{padding:10px 12px 12px; font-size:.82rem; color:var(--muted); line-height:1.65}
+.work .want{margin-top:18px; align-self:flex-start; cursor:pointer}
+.groupwant{margin-top:18px}
+@media (max-width:900px){.work.featured,.work.featured.narrow{grid-template-columns:1fr; gap:18px}}
+
+/* ---------- about: portrait ---------- */
+.about{grid-template-columns:260px minmax(0,1fr) minmax(0,.95fr)}
+.aboutphoto{border-radius:16px; overflow:hidden; background:#0f1a24; align-self:start; border:1px solid var(--line)}
+.aboutphoto img{display:block; width:100%; height:auto}
+.tgcol{display:flex; flex-direction:column; min-width:0}
+@media (max-width:900px){.about{grid-template-columns:1fr; gap:22px} .aboutphoto{max-width:240px}}
+/* ---------- telegram sample message ---------- */
+.tgmsg{position:relative; margin-top:20px; background:#17212b; border:1px solid #22303f; border-radius:14px; padding:18px 16px 14px}
+.tgmsg .tpl{position:absolute; inset-inline-start:14px; top:-12px}
+.tgmsg-in{color:#e8eef4; font-size:.9rem; line-height:1.85}
+.tgmsg-in p{margin:0}
+.tgmsg-in p + p{margin-top:4px}
+.tgmsg-h{font-weight:700; color:#fff; margin-top:12px}
+.tgmsg-in p.tgmsg-h:first-child{margin-top:0}
+.small{font-size:.82rem; margin-top:10px}
 </style>
 </head>
 <body>
@@ -486,64 +516,92 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
   <div class="wrap">
     <span class="eyebrow">أعمال</span>
     <h2>أعمال اتعملت واشتغلت فعلًا.</h2>
-    <p class="sub">أدوات وشغل شغالين لحد النهارده. كل مشروع مكتوب فيه إيه اللي اتعمل وإزاي بيشتغل، وبعضهم أدوات داخلية مش منشورة للعامة.</p>
+    <p class="sub">كل مشروع هنا مكتوب فيه إيه اللي اتعمل وإزاي بيشتغل، وصورته جنبه. الأول مشروعين قوالب جاهزة للتخصيص، ومكتوب عليهم كده. بعض المشاريع أدوات داخلية مش منشورة للعامة.</p>
 
     <div class="works">
-      <article class="work">
-        <span class="tag">AI · تليجرام</span>
-        <h3>المساعد الشخصي على تليجرام</h3>
-        <details class="fold" open>
-        <summary>تفاصيل المشروع</summary>
-        <dl class="rows">
-          <div><dt>اللي عملته</dt><dd>بوت تليجرام بيرد بالصوت والنص، بيعمل مسودات إيميل، بيقرأ التقويم، وبيحفظ مهام وتذكيرات في شيت.</dd></div>
-          <div><dt>إزاي بيشتغل</dt><dd>بيفهم الطلب، بينادي الأدوات اللي محتاجها، ومقيّد بحدود: مفيش إرسال ولا حذف، وأي حدث في التقويم بعد موافقة صريحة.</dd></div>
-        </dl>
-        </details>
-        <p class="note">أداة شخصية — بتشتغل على سيرفر خاص.</p>
+      <article class="work featured">
+        <div class="col">
+          <div class="head"><span class="tag">n8n · واتساب</span><span class="tpl">قالب جاهز للتخصيص</span></div>
+          <h3>بوت واتساب للردود والطلبات</h3>
+          <details class="fold" open>
+          <summary>تفاصيل المشروع</summary>
+          <dl class="rows">
+            <div><dt>اللي عملته</dt><dd>سير عمل على n8n بيستقبل رسالة واتساب بالصوت أو النص، يقرأ الطلب، يسجّله في صف على Google Sheets، ينبّه صاحب النشاط على واتساب، ويرد على العميل بتفاصيل طلبه.</dd></div>
+            <div><dt>إزاي بيشتغل</dt><dd>الرسالة بتيجي من WhatsApp Cloud API، والسير بيستخرج منها الأصناف والكمية والعنوان، بيكتب الصف في الشيت، وبيبعت الطلب لصاحب النشاط، والرد بيرجع للعميل من نفس المسار.</dd></div>
+          </dl>
+          </details>
+          <p class="note">بيحتاج رقم WhatsApp Business وحساب Google ومفتاح موديل — كلهم بيتظبطوا في الإعداد.</p>
+          <a class="btn btn-primary want" href="https://wa.me/201226664407?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%C2%AB%D8%A8%D9%88%D8%AA%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%20%D9%84%D9%84%D8%B1%D8%AF%D9%88%D8%AF%20%D9%88%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%C2%BB%20%D8%B9%D9%84%D9%89%20%D8%B5%D9%81%D8%AD%D8%AA%D9%83%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B2%D9%8A%20%D8%AF%D9%87." target="_blank" rel="noopener">عايز زي ده؟</a>
+        </div>
+        <figure class="shot">
+          <a href="7-n8n-whatsapp-bot.png" target="_blank" rel="noopener">
+            <img src="7-n8n-whatsapp-bot.png" alt="كانفس سير بوت واتساب للردود والطلبات على n8n" width="1440" height="900" loading="lazy" decoding="async">
+          </a>
+          <figcaption>كانفس السير في n8n: فرع بيسجّل الطلب وينبّه صاحب النشاط، وفرع بيرد على العميل.</figcaption>
+        </figure>
       </article>
 
-      <article class="work">
-        <span class="tag">نماذج خدمات</span>
-        <h3>خمسة نماذج لخدماتي</h3>
-        <details class="fold" open>
-        <summary>تفاصيل المشروع</summary>
-        <dl class="rows">
-          <div><dt>اللي عملته</dt><dd>نموذج لكل خدمة: تحويل PDF عربي، بطاقة أعمال، برنامج طباعة شيكات، تقرير شهادة SSL، وترجمة.</dd></div>
-          <div><dt>إزاي بيشتغل</dt><dd>كل نموذج معاه ملف حقيقي مرفوع، تقدر تفتحه وتشوف المخرج قبل ما تطلب الخدمة.</dd></div>
-        </dl>
-        </details>
-        <a class="link" href="https://mostaql.com/u/joosa/portfolio" target="_blank" rel="noopener">افتح النماذج على مستقل ←</a>
+      <article class="work featured">
+        <div class="col">
+          <div class="head"><span class="tag">n8n · مستندات</span><span class="tpl">قالب جاهز للتخصيص</span></div>
+          <h3>قراءة الفواتير والإيصالات</h3>
+          <details class="fold" open>
+          <summary>تفاصيل المشروع</summary>
+          <dl class="rows">
+            <div><dt>اللي عملته</dt><dd>سير بيستقبل فاتورة PDF أو صورة، يقراها، ويسجّل المورد والمبلغ والضريبة والتصنيف والملاحظات في شيت الحسابات.</dd></div>
+            <div><dt>إزاي بيشتغل</dt><dd>الفاتورة بترفع من فورم، والسير بيقراها ويحوّلها لصف في الشيت، بالعربي أو الإنجليزي، وأي ورقة مش واضحة بيتحط عليها ملاحظة بدل ما يخمّن.</dd></div>
+          </dl>
+          </details>
+          <p class="note">بيحتاج حساب Google ومفتاح موديل — والأعمدة والتصنيفات بتتظبط على نشاط العميل.</p>
+          <a class="btn btn-primary want" href="https://wa.me/201226664407?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%C2%AB%D9%82%D8%B1%D8%A7%D8%A1%D8%A9%20%D8%A7%D9%84%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1%20%D9%88%D8%A7%D9%84%D8%A5%D9%8A%D8%B5%D8%A7%D9%84%D8%A7%D8%AA%C2%BB%20%D8%B9%D9%84%D9%89%20%D8%B5%D9%81%D8%AD%D8%AA%D9%83%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B2%D9%8A%20%D8%AF%D9%87." target="_blank" rel="noopener">عايز زي ده؟</a>
+        </div>
+        <figure class="shot">
+          <a href="8-n8n-invoice-sheets.png" target="_blank" rel="noopener">
+            <img src="8-n8n-invoice-sheets.png" alt="كانفس قراءة الفواتير والإيصالات وتسجيلها في شيت الحسابات" width="1440" height="900" loading="lazy" decoding="async">
+          </a>
+          <figcaption>السير بيقرأ الفاتورة ويسجّلها في شيت الحسابات.</figcaption>
+        </figure>
       </article>
 
-      <article class="work">
-        <span class="tag">n8n · أتمتة</span>
-        <h3>نظام مراقبة السوق والتداول الورقي</h3>
-        <details class="fold" open>
-        <summary>تفاصيل المشروع</summary>
-        <dl class="rows">
-          <div><dt>اللي عملته</dt><dd>نظام على n8n بيراقب BTC وETH وBNB كل 5 دقايق، وبيشغّل أربع استراتيجيات على نسختين: خام، ونسخة فيها فلاتر وحدود خطر.</dd></div>
-          <div><dt>إزاي بيشتغل</dt><dd>بيقرأ أسعار عامة، بيسجّل كل صفقة في حساب ورقي منفصل لكل استراتيجية، وبيبعت تقرير على تليجرام الصبح وبالليل، ومقارنة أسبوعية السبت.</dd></div>
-        </dl>
-        </details>
-        <p class="note">تداول ورقي فقط — مفيش فلوس حقيقية ولا حساب مرتبط.</p>
-      </article>
-
-      <article class="work">
-        <span class="tag">تحليل · AI</span>
-        <h3>محلل السوق</h3>
-        <details class="fold" open>
-        <summary>تفاصيل المشروع</summary>
-        <dl class="rows">
-          <div><dt>اللي عملته</dt><dd>سير عمل بيرجّع تحليل لعملة واحدة على أكتر من فريم، بمصادر مجانية بس ومن غير نموذج مدفوع.</dd></div>
-          <div><dt>إزاي بيشتغل</dt><dd>بيحسب RSI وMACD وبولينجر والمتوسطات وأنماط الشموع، وبيضيف الفاندنج والفائدة المفتوحة والخوف والطمع، والمساعد بيناديه من تليجرام لما الطلب يستدعي.</dd></div>
-        </dl>
-        </details>
-        <p class="note">قراءة أرقام وتحليل، مش توصية شراء أو بيع.</p>
+      <article class="work featured narrow">
+        <div class="col">
+          <div class="head"><span class="tag">AI · تليجرام</span></div>
+          <h3>المساعد الشخصي على تليجرام</h3>
+          <details class="fold" open>
+          <summary>تفاصيل المشروع</summary>
+          <dl class="rows">
+            <div><dt>اللي عملته</dt><dd>بوت تليجرام بيرد بالصوت والنص، بيعمل مسودات إيميل، بيقرأ التقويم، وبيحفظ مهام وتذكيرات في شيت.</dd></div>
+            <div><dt>إزاي بيشتغل</dt><dd>بيفهم الطلب، بينادي الأدوات اللي محتاجها، ومقيّد بحدود: مفيش إرسال ولا حذف، وأي حدث في التقويم بعد موافقة صريحة.</dd></div>
+          </dl>
+          </details>
+          <p class="note">أداة شخصية — بتشتغل على سيرفر خاص.</p>
+          <a class="btn btn-primary want" href="https://wa.me/201226664407?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%C2%AB%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%20%D8%B9%D9%84%D9%89%20%D8%AA%D9%84%D9%8A%D8%AC%D8%B1%D8%A7%D9%85%C2%BB%20%D8%B9%D9%84%D9%89%20%D8%B5%D9%81%D8%AD%D8%AA%D9%83%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B2%D9%8A%20%D8%AF%D9%87." target="_blank" rel="noopener">عايز زي ده؟</a>
+        </div>
+        <div class="tgcol">
+        <figure class="shot">
+          <a href="1-tg-bnb-crop.jpg" target="_blank" rel="noopener">
+            <img src="1-tg-bnb-crop.jpg" alt="شات البوت: طلب «حلل bnb» والرد بشارت BNBUSDT فريم 4 ساعات وتحليل كامل" width="1080" height="1340" loading="lazy" decoding="async">
+          </a>
+          <figcaption>طلب «حلل bnb» والرد بشارت BNBUSDT فريم 4 ساعات، مع السعر والاتجاهات، والقرار NO TRADE.</figcaption>
+        </figure>
+        <div class="tgmsg">
+          <span class="tpl">نموذج</span>
+          <div class="tgmsg-in">
+            <p class="tgmsg-h">مساء الخير يا يوسف، دا ملخص المساء:</p>
+            <p>• المواعيد: مراجعة أسبوعية 11:00 ص · مكالمة 4:30 م</p>
+            <p>• المهام: ملف الأسعار · متابعة المورد</p>
+            <p>• التذكيرات: تجديد الاشتراك الخميس</p>
+            <p class="tgmsg-h">أهم 3 حاجات لبكرة:</p>
+            <p>1. مراجعة أرقام الأسبوع<br>2. تجهيز عرض جديد<br>3. الرد على إيميلات الموردين</p>
+          </div>
+        </div>
+        <p class="note small">نموذج لرسالة الملخص اليومي اللي البوت بيبعتها بالليل: مواعيد اليوم، والمهام، والتذكيرات، وأهم ٣ حاجات لبكرة.</p>
+        </div>
       </article>
 
       <div class="workgroup">
         <h3>متاجر شوبيفاي</h3>
-        <p class="workgroup-sub">شاشات من متاجر شوبيفاي بالعربي والإنجليزي — من شبكة الأقسام لحد صفحة المنتج. اضغط على أي صورة تشوفها بحجمها.</p>
+        <p class="workgroup-sub">متاجر عملت عليها لعملاء، ووافقوا إني أعرض مواقعهم. شاشات بالعربي والإنجليزي — من شبكة الأقسام لحد صفحة المنتج. اضغط على أي صورة تشوفها بحجمها.</p>
         <div class="shopgrid">
           <figure class="shot">
             <a href="1-shop-melegances.jpg" target="_blank" rel="noopener">
@@ -576,60 +634,34 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
             <figcaption><b>INSTA BRIGHT</b><span>متجر إضاءة بالعربي (RTL) — واجهة الصفحة الرئيسية.</span></figcaption>
           </figure>
         </div>
+        <p class="groupwant"><a class="btn btn-primary want" href="https://wa.me/201226664407?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%C2%AB%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AC%D8%B1%C2%BB%20%D8%B9%D9%84%D9%89%20%D8%B5%D9%81%D8%AD%D8%AA%D9%83%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B2%D9%8A%20%D8%AF%D9%87." target="_blank" rel="noopener">عايز متجر زي ده؟</a></p>
       </div>
 
-      <div class="workgroup">
-        <h3>أتمتة على n8n</h3>
-        <p class="workgroup-sub">شاشات من حساب n8n بتاعي: السير، والكانفس، وسجل التنفيذ. اضغط على أي صورة تشوفها بحجمها.</p>
-        <div class="shopgrid">
-          <figure class="shot">
-            <a href="6-n8n-overview.png" target="_blank" rel="noopener">
-              <img src="6-n8n-overview.png" alt="نظرة عامة على حساب n8n: أرقام التشغيل وقائمة سير العمل" width="1440" height="900" loading="lazy" decoding="async">
-            </a>
-            <figcaption><b>النظرة العامة</b><span>أرقام التشغيل وقائمة سير العمل في الحساب.</span></figcaption>
-          </figure>
-          <figure class="shot">
-            <a href="7-n8n-whatsapp-bot.png" target="_blank" rel="noopener">
-              <img src="7-n8n-whatsapp-bot.png" alt="كانفس بوت واتساب للردود والطلبات بفرعين" width="1440" height="900" loading="lazy" decoding="async">
-            </a>
-            <figcaption><b>بوت واتساب للردود والطلبات</b><span>فرع بيسجّل الطلب وينبّه صاحب النشاط، وفرع بيرد على العميل.</span></figcaption>
-          </figure>
-          <figure class="shot">
-            <a href="8-n8n-invoice-sheets.png" target="_blank" rel="noopener">
-              <img src="8-n8n-invoice-sheets.png" alt="كانفس قراءة الفواتير والإيصالات وتسجيلها في شيت الحسابات" width="1440" height="900" loading="lazy" decoding="async">
-            </a>
-            <figcaption><b>قراءة الفواتير والإيصالات</b><span>السير بيقرأ الفاتورة ويسجّلها في شيت الحسابات.</span></figcaption>
-          </figure>
-          <figure class="shot">
-            <a href="9-n8n-executions.png" target="_blank" rel="noopener">
-              <img src="9-n8n-executions.png" alt="سجل التنفيذ في n8n: التشغيلات الأخيرة وحالتها" width="1440" height="900" loading="lazy" decoding="async">
-            </a>
-            <figcaption><b>سجل التنفيذ</b><span>التشغيلات الأخيرة وحالتها في سجل n8n.</span></figcaption>
-          </figure>
-        </div>
-      </div>
+      <article class="work">
+        <span class="tag">نماذج خدمات</span>
+        <h3>خمسة نماذج لخدماتي</h3>
+        <details class="fold" open>
+        <summary>تفاصيل المشروع</summary>
+        <dl class="rows">
+          <div><dt>اللي عملته</dt><dd>نموذج لكل خدمة: تحويل PDF عربي، بطاقة أعمال، برنامج طباعة شيكات، تقرير شهادة SSL، وترجمة.</dd></div>
+          <div><dt>إزاي بيشتغل</dt><dd>كل نموذج معاه ملف حقيقي مرفوع، تقدر تفتحه وتشوف المخرج قبل ما تطلب الخدمة.</dd></div>
+        </dl>
+        </details>
+        <a class="link" href="https://mostaql.com/u/joosa/portfolio" target="_blank" rel="noopener">افتح النماذج على مستقل ←</a>
+      </article>
 
-      <div class="workgroup">
-        <h3>مساعد على تيليجرام</h3>
-        <p class="workgroup-sub">شاشات من شات البوت: تحليل عملة على الطلب، وملخص المساء في نفس الشات. اضغط على أي صورة تشوفها بحجمها.</p>
-        <div class="tggrid">
-          <figure class="shot tg-tall">
-            <a href="1-tg-analysis.jpg" target="_blank" rel="noopener">
-              <img src="1-tg-analysis.jpg" alt="رد البوت على طلب «حلل bnb»: شارت BNBUSDT فريم 4 ساعات وتحليل كامل" width="1080" height="3506" loading="lazy" decoding="async">
-            </a>
-            <figcaption><b>تحليل على الطلب</b><span>طلب «حلل bnb» والرد بشارت BNBUSDT فريم 4 ساعات، مع السعر والاتجاهات ومؤشرات السوق وخطة التداول، والقرار NO TRADE.</span></figcaption>
-          </figure>
-          <div class="tg-side">
-            <figure class="shot">
-              <a href="2-tg-summary.jpg" target="_blank" rel="noopener">
-                <img src="2-tg-summary.jpg" alt="رسالة ملخص المساء من نفس شات البوت" width="1080" height="705" loading="lazy" decoding="async">
-              </a>
-              <figcaption><b>ملخص المساء</b><span>رسالة ملخص المساء في نفس الشات: المواعيد، والمهام، والتذكيرات، وأهم ٣ حاجات لبكرة.</span></figcaption>
-            </figure>
-            <p>نفس الشات بيستقبل الطلب بالعربي ويرجّع الشارت والتحليل، وبيبعت رسالة ملخص المساء.</p>
-          </div>
-        </div>
-      </div>
+      <article class="work">
+        <span class="tag">n8n · تحليل</span>
+        <h3>مشاريع السوق</h3>
+        <details class="fold" open>
+        <summary>تفاصيل المشروع</summary>
+        <dl class="rows">
+          <div><dt>اللي عملته</dt><dd>نظام مراقبة بيراقب BTC وETH وBNB كل 5 دقايق وبيشغّل أربع استراتيجيات على نسختين: خام، ونسخة فيها فلاتر وحدود خطر — ومحلل بيرجّع تحليل لعملة واحدة على أكتر من فريم.</dd></div>
+          <div><dt>إزاي بيشتغل</dt><dd>المراقبة بتقرأ أسعار عامة، وبتسجّل كل صفقة في حساب ورقي منفصل لكل استراتيجية، وبتنبّه على تليجرام الصبح وبالليل. والمحلل بيحسب RSI وMACD وبولينجر والمتوسطات وأنماط الشموع، وبيضيف الفاندنج والفائدة المفتوحة والخوف والطمع.</dd></div>
+        </dl>
+        </details>
+        <p class="note">تداول ورقي فقط — مفيش فلوس حقيقية ولا حساب مرتبط. والتحليل قراءة أرقام، مش توصية شراء أو بيع.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -771,6 +803,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
     <span class="eyebrow">عني</span>
     <h2>مين أنا</h2>
     <div class="about">
+      <figure class="aboutphoto">
+        <img src="2-portrait-card.jpg" alt="يوسف صابر" width="720" height="900" loading="lazy" decoding="async">
+      </figure>
       <div>
         <p>أنا يوسف صابر، من الجيزة. بدأت من الدعم الفني وخدمة العملاء، ودلوقتي بشتغل مستقل في الأتمتة والبيانات والذكاء الاصطناعي — والخلفية دي بتخلّيني أفهم المشكلة قبل ما أختار الأداة.</p>
         <p>بشتغل على n8n بنفسي على سيرفر خاص، وبسلّم كل مشروع بشرح مكتوب وخطوات تشغيل، عشان تقدر تكمّل من غير ما تحتاجني في كل تعديل.</p>
