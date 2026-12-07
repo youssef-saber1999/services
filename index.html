@@ -374,6 +374,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
 .tgmsg-h{font-weight:700; color:#fff; margin-top:12px}
 .tgmsg-in p.tgmsg-h:first-child{margin-top:0}
 .small{font-size:.82rem; margin-top:10px}
+
+@media (max-width:900px){
+  .work.featured>.col{display:contents}
+  .work.featured>.col>.head{order:1}
+  .work.featured>.col>h3{order:2}
+  .work.featured>.shot{order:3; margin:14px 0 0}
+  .work.featured>.col>.fold{order:4}
+  .work.featured>.col>.note{order:5; margin-top:12px; padding-top:0}
+  .work.featured>.col>.want{order:6}
+}
+@media (max-width:760px){
+  .work:not(.featured)>.col{display:contents}
+  .work:not(.featured)>.col>.head{order:1}
+  .work:not(.featured)>.col>h3{order:2}
+  .work:not(.featured)>.shot{order:3; margin:14px 0 0}
+  .work:not(.featured)>.col>.fold{order:4}
+  .work:not(.featured)>.col>.note{order:5; margin-top:12px; padding-top:0}
+  .work:not(.featured)>.col>.want{order:6}
+}
 </style>
 </head>
 <body>
@@ -526,8 +545,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
             <div><dt>اللي عملته</dt><dd>سير عمل على n8n بيستقبل رسالة واتساب بالصوت أو النص، يقرأ الطلب، يسجّله في صف على Google Sheets، ينبّه صاحب النشاط على واتساب، ويرد على العميل بتفاصيل طلبه.</dd></div>
             <div><dt>إزاي بيشتغل</dt><dd>الرسالة بتيجي من WhatsApp Cloud API، والسير بيستخرج منها الأصناف والكمية والعنوان، بيكتب الصف في الشيت، وبيبعت الطلب لصاحب النشاط، والرد بيرجع للعميل من نفس المسار.</dd></div>
           </dl>
+                    <p class="note">بيحتاج رقم WhatsApp Business وحساب Google ومفتاح موديل — كلهم بيتظبطوا في الإعداد.</p>
           </details>
-          <p class="note">بيحتاج رقم WhatsApp Business وحساب Google ومفتاح موديل — كلهم بيتظبطوا في الإعداد.</p>
           <a class="btn btn-primary want" href="https://wa.me/201226664407?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%C2%AB%D8%A8%D9%88%D8%AA%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%20%D9%84%D9%84%D8%B1%D8%AF%D9%88%D8%AF%20%D9%88%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%C2%BB%20%D8%B9%D9%84%D9%89%20%D8%B5%D9%81%D8%AD%D8%AA%D9%83%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B2%D9%8A%20%D8%AF%D9%87." target="_blank" rel="noopener">عايز زي ده؟</a>
         </div>
         <figure class="shot">
@@ -548,8 +567,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
             <div><dt>اللي عملته</dt><dd>سير بيستقبل فاتورة PDF أو صورة، يقراها، ويسجّل المورد والمبلغ والضريبة والتصنيف والملاحظات في شيت الحسابات.</dd></div>
             <div><dt>إزاي بيشتغل</dt><dd>الفاتورة بترفع من فورم، والسير بيقراها ويحوّلها لصف في الشيت، بالعربي أو الإنجليزي، وأي ورقة مش واضحة بيتحط عليها ملاحظة بدل ما يخمّن.</dd></div>
           </dl>
+                    <p class="note">بيحتاج حساب Google ومفتاح موديل — والأعمدة والتصنيفات بتتظبط على نشاط العميل.</p>
           </details>
-          <p class="note">بيحتاج حساب Google ومفتاح موديل — والأعمدة والتصنيفات بتتظبط على نشاط العميل.</p>
           <a class="btn btn-primary want" href="https://wa.me/201226664407?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%C2%AB%D9%82%D8%B1%D8%A7%D8%A1%D8%A9%20%D8%A7%D9%84%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1%20%D9%88%D8%A7%D9%84%D8%A5%D9%8A%D8%B5%D8%A7%D9%84%D8%A7%D8%AA%C2%BB%20%D8%B9%D9%84%D9%89%20%D8%B5%D9%81%D8%AD%D8%AA%D9%83%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B2%D9%8A%20%D8%AF%D9%87." target="_blank" rel="noopener">عايز زي ده؟</a>
         </div>
         <figure class="shot">
@@ -570,8 +589,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
             <div><dt>اللي عملته</dt><dd>بوت تليجرام بيرد بالصوت والنص، بيعمل مسودات إيميل، بيقرأ التقويم، وبيحفظ مهام وتذكيرات في شيت.</dd></div>
             <div><dt>إزاي بيشتغل</dt><dd>بيفهم الطلب، بينادي الأدوات اللي محتاجها، ومقيّد بحدود: مفيش إرسال ولا حذف، وأي حدث في التقويم بعد موافقة صريحة.</dd></div>
           </dl>
+                    <p class="note">أداة شخصية — بتشتغل على سيرفر خاص.</p>
           </details>
-          <p class="note">أداة شخصية — بتشتغل على سيرفر خاص.</p>
           <a class="btn btn-primary want" href="https://wa.me/201226664407?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%C2%AB%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%20%D8%B9%D9%84%D9%89%20%D8%AA%D9%84%D9%8A%D8%AC%D8%B1%D8%A7%D9%85%C2%BB%20%D8%B9%D9%84%D9%89%20%D8%B5%D9%81%D8%AD%D8%AA%D9%83%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B2%D9%8A%20%D8%AF%D9%87." target="_blank" rel="noopener">عايز زي ده؟</a>
         </div>
         <div class="tgcol">
