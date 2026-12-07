@@ -409,6 +409,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
       <a href="#faq">أسئلة</a>
       <a href="#contact">تواصل</a>
     </nav>
+    <a class="langbtn" href="english.html" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
     <button class="navtoggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="فتح القائمة"><span></span><span></span><span></span></button>
     <nav class="mnav" id="mobileNav" aria-label="أقسام الموقع" hidden>
       <a href="#services">الخدمات</a>
@@ -1109,6 +1110,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
     window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
   });
 })();
+</script>
+<script>
+(function(){try{
+  var l=localStorage.getItem('ys_lang'), here=document.documentElement.lang;
+  if(l&&l!==here){location.replace(l==='en'?'english.html':'index.html');return;}
+  var b=document.querySelectorAll('.langbtn');
+  for(var i=0;i<b.length;i++){b[i].addEventListener('click',function(){try{localStorage.setItem('ys_lang',this.getAttribute('data-lang'));}catch(e){}});}
+}catch(e){}})();
 </script>
 </body>
 </html>
