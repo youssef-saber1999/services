@@ -309,6 +309,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
   .fold[open] > summary::after{content:"\2212"}
   .fold .three,.fold .rows{border-top:0; margin-top:0; padding-top:2px; padding-bottom:14px}
 }
+/* ---------- shopify gallery ---------- */
+.shopwork{margin-top:34px; border-top:1px solid var(--line); padding-top:26px; grid-column:1/-1}
+.shopwork h3{font-size:1.05rem}
+.shopwork-sub{margin-top:8px; color:var(--muted); font-size:.94rem; max-width:64ch}
+.shopgrid{margin-top:18px; display:grid; gap:16px; grid-template-columns:repeat(2,1fr); align-items:start}
+.shot{margin:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease}
+.shot a{display:block}
+.shot img{display:block; width:100%; height:auto}
+.shot figcaption{padding:12px 14px 14px; font-size:.87rem; color:var(--muted); line-height:1.6}
+.shot figcaption b{display:block; font-size:.92rem; color:var(--ink); letter-spacing:.02em; margin-bottom:2px}
+@media (hover:hover){.shot:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(15,26,36,.08); border-color:#d8d0c1}}
+@media (max-width:760px){.shopgrid{grid-template-columns:1fr; gap:14px}}
 </style>
 </head>
 <body>
@@ -502,6 +514,43 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
         </details>
         <p class="note">قراءة أرقام وتحليل، مش توصية شراء أو بيع.</p>
       </article>
+
+      <div class="shopwork">
+        <h3>متاجر شوبيفاي</h3>
+        <p class="shopwork-sub">شاشات من متاجر شوبيفاي بالعربي والإنجليزي — من شبكة الأقسام لحد صفحة المنتج. اضغط على أي صورة تشوفها بحجمها.</p>
+        <div class="shopgrid">
+          <figure class="shot">
+            <a href="1-shop-melegances.jpg" target="_blank" rel="noopener">
+              <img src="1-shop-melegances.jpg" alt="متجر MELEGANCES للمجوهرات: شبكة الأقسام في الصفحة الرئيسية" width="1600" height="676" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b>MELEGANCES</b><span>متجر مجوهرات بالعربي (RTL) — شبكة الأقسام في الصفحة الرئيسية.</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="2-shop-valor.jpg" target="_blank" rel="noopener">
+              <img src="2-shop-valor.jpg" alt="متجر VALOR للملابس: صفحة منتج فيها اختيار المقاس والإضافة للسلة" width="1600" height="642" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b>VALOR</b><span>متجر ملابس بالإنجليزي — صفحة منتج فيها اختيار المقاس والإضافة للسلة.</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="3-shop-organdie.jpg" target="_blank" rel="noopener">
+              <img src="3-shop-organdie.jpg" alt="متجر ORGANDIE للشمع: واجهة الصفحة الرئيسية" width="1600" height="680" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b>ORGANDIE</b><span>متجر شمع بالعربي (RTL) — واجهة الصفحة الرئيسية.</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="4-shop-organdie-product.jpg" target="_blank" rel="noopener">
+              <img src="4-shop-organdie-product.jpg" alt="متجر ORGANDIE: صفحة منتج بالعربي فيها اختيار الحجم والكمية" width="1600" height="683" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b>ORGANDIE</b><span>صفحة منتج بالعربي (RTL) — اختيار الحجم والكمية قبل الإضافة للسلة.</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="5-shop-instabright.jpg" target="_blank" rel="noopener">
+              <img src="5-shop-instabright.jpg" alt="متجر INSTA BRIGHT للإضاءة: واجهة الصفحة الرئيسية بالعربي" width="1367" height="590" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b>INSTA BRIGHT</b><span>متجر إضاءة بالعربي (RTL) — واجهة الصفحة الرئيسية.</span></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -775,7 +824,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
     secs.forEach(function(s){navObs.observe(s.el);});
   }
 
-  var sel=['section > .wrap > .eyebrow','section > .wrap > h2','section > .wrap > .sub','.svc','.mini div','.work','.step','.plan','.faq details','.about p','.cv > div','.contact','.picker'];
+  var sel=['section > .wrap > .eyebrow','section > .wrap > h2','section > .wrap > .sub','.svc','.mini div','.work','.shot','.step','.plan','.faq details','.about p','.cv > div','.contact','.picker'];
   var targets=[];
   sel.forEach(function(q){
     [].forEach.call(document.querySelectorAll(q),function(el){
