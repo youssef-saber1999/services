@@ -321,6 +321,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
 .shot figcaption b{display:block; font-size:.92rem; color:var(--ink); letter-spacing:.02em; margin-bottom:2px}
 @media (hover:hover){.shot:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(15,26,36,.08); border-color:#d8d0c1}}
 @media (max-width:760px){.shopgrid{grid-template-columns:1fr; gap:14px}}
+.tggrid{margin-top:18px; display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:28px; align-items:center}
+.tg-tall{margin:0}
+.tg-side{display:flex; flex-direction:column; gap:16px}
+.tg-side p{margin:0; color:var(--muted); font-size:.94rem; line-height:1.8; max-width:52ch}
+@media (max-width:760px){.tggrid{grid-template-columns:1fr; gap:16px; align-items:start}}
 </style>
 </head>
 <body>
@@ -580,6 +585,28 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
             </a>
             <figcaption><b>سجل التنفيذ</b><span>التشغيلات الأخيرة وحالتها في سجل n8n.</span></figcaption>
           </figure>
+        </div>
+      </div>
+
+      <div class="workgroup">
+        <h3>مساعد على تيليجرام</h3>
+        <p class="workgroup-sub">شاشات من شات البوت: تحليل عملة على الطلب، وملخص المساء في نفس الشات. اضغط على أي صورة تشوفها بحجمها.</p>
+        <div class="tggrid">
+          <figure class="shot tg-tall">
+            <a href="1-tg-analysis.jpg" target="_blank" rel="noopener">
+              <img src="1-tg-analysis.jpg" alt="رد البوت على طلب «حلل bnb»: شارت BNBUSDT فريم 4 ساعات وتحليل كامل" width="1080" height="3506" loading="lazy" decoding="async">
+            </a>
+            <figcaption><b>تحليل على الطلب</b><span>طلب «حلل bnb» والرد بشارت BNBUSDT فريم 4 ساعات، مع السعر والاتجاهات ومؤشرات السوق وخطة التداول، والقرار NO TRADE.</span></figcaption>
+          </figure>
+          <div class="tg-side">
+            <figure class="shot">
+              <a href="2-tg-summary.jpg" target="_blank" rel="noopener">
+                <img src="2-tg-summary.jpg" alt="رسالة ملخص المساء من نفس شات البوت" width="1080" height="705" loading="lazy" decoding="async">
+              </a>
+              <figcaption><b>ملخص المساء</b><span>رسالة ملخص المساء في نفس الشات: المواعيد، والمهام، والتذكيرات، وأهم ٣ حاجات لبكرة.</span></figcaption>
+            </figure>
+            <p>نفس الشات بيستقبل الطلب بالعربي ويرجّع الشارت والتحليل، وبيبعت رسالة ملخص المساء.</p>
+          </div>
         </div>
       </div>
     </div>
