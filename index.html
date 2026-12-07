@@ -58,7 +58,7 @@ ul{margin:0; padding:0; list-style:none}
   background:linear-gradient(180deg,#f3efe6 0%,#faf8f4 100%);
   border-bottom:1px solid var(--line);
 }
-.hero h1{font-size:clamp(1.85rem,6.4vw,3.3rem); max-width:20ch; letter-spacing:-.01em}
+.hero h1{font-size:clamp(1.7rem,4.4vw,2.45rem); letter-spacing:-.01em}
 .hero .lead{margin-top:18px; font-size:clamp(1rem,2.6vw,1.18rem); color:#3c4450; max-width:56ch}
 .hero .who{margin-top:10px; color:var(--muted); font-size:.95rem}
 .cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
@@ -125,7 +125,6 @@ h2{font-size:clamp(1.4rem,4.2vw,2.05rem)}
 /* ---------- packages ---------- */
 .plans{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); margin-top:32px; align-items:start}
 .plan{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px}
-.plan.mid{border-color:var(--accent); box-shadow:0 1px 0 var(--accent)}
 .plan h3{font-size:1.18rem}
 .plan .for{margin-top:6px; font-size:.9rem; color:var(--muted); min-height:2.9em}
 .plan ul{margin-top:16px; display:grid; gap:9px}
@@ -226,7 +225,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
 .js .reveal.in{opacity:1; transform:none}
 
 /* hero grid + chat demo */
-.hero-grid{display:grid; grid-template-columns:1.06fr .94fr; gap:44px; align-items:center}
+.hero-grid{display:grid; grid-template-columns:1.22fr .78fr; gap:44px; align-items:center}
 .hero-copy{min-width:0}
 .chat{background:var(--surface); border:1px solid var(--line); border-radius:18px; box-shadow:0 18px 44px rgba(15,26,36,.10); overflow:hidden; max-width:430px; margin-inline:auto; cursor:pointer; text-align:start}
 .chat-head{display:flex; align-items:center; gap:8px; padding:11px 14px; border-bottom:1px solid var(--line); background:#f6f3ec; font-size:.86rem}
@@ -234,7 +233,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
 .chat-badge{font-size:.72rem; font-weight:700; color:var(--accent-dark); background:var(--accent-soft); border-radius:999px; padding:2px 8px}
 .chat-toggle{margin-inline-start:auto; min-height:32px; min-width:64px; padding:4px 10px; font:inherit; font-size:.78rem; font-weight:600; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:8px; cursor:pointer}
 .chat-toggle:hover{color:var(--accent-dark); border-color:var(--accent)}
-.chat-body{padding:16px 14px 8px; display:flex; flex-direction:column; gap:10px; min-height:262px; transition:opacity .28s ease}
+.chat-body{padding:16px 14px 8px; display:flex; flex-direction:column; gap:10px; min-height:348px; transition:opacity .28s ease}
 .chat-body.fading{opacity:.25}
 .msg{max-width:88%; padding:10px 13px; border-radius:14px; font-size:.92rem; line-height:1.62; opacity:0; transform:translateY(8px); transition:opacity .3s ease, transform .3s ease}
 .msg.show{opacity:1; transform:none}
@@ -276,8 +275,39 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
   html{scroll-behavior:auto}
   *{transition:none !important; animation:none !important}
   .js .reveal{opacity:1 !important; transform:none !important}
-  .msg{opacity:1; transform:none}
+  .msg,.sys{opacity:1; transform:none}
   .typing{display:none !important}
+}
+/* ---------- round 4 ---------- */
+.sys{display:flex; align-items:center; gap:8px; align-self:flex-start; max-width:100%; padding:7px 11px; font-size:.76rem; font-weight:600; color:var(--accent-dark); background:var(--accent-soft); border-radius:10px; opacity:0; transform:translateY(6px); transition:opacity .3s ease, transform .3s ease}
+.sys::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); flex:none}
+.sys.show{opacity:1; transform:none}
+
+.fold > summary{display:none}
+.fold > summary::-webkit-details-marker{display:none}
+
+.navtoggle{display:none}
+.mnav{display:none}
+.mobar{display:none}
+
+@media (max-width:760px){
+  body{padding-bottom:78px}
+  .navtoggle{display:inline-flex; flex-direction:column; justify-content:center; gap:5px; width:44px; height:44px; padding:11px 10px; background:#fff; border:1px solid var(--line); border-radius:10px; cursor:pointer}
+  .navtoggle span{display:block; height:2px; border-radius:2px; background:var(--ink)}
+  .navtoggle[aria-expanded="true"]{border-color:var(--accent); background:var(--accent-soft)}
+  .mnav{display:grid; gap:2px; position:absolute; inset-inline:0; top:100%; padding:8px 16px 14px; background:rgba(250,248,244,.99); border-bottom:1px solid var(--line); box-shadow:0 14px 26px rgba(15,26,36,.10); z-index:65}
+  .mnav[hidden]{display:none}
+  .mnav a{display:flex; align-items:center; min-height:46px; padding:0 6px; font-size:1rem; color:var(--ink); border-bottom:1px solid var(--line)}
+  .mnav a:last-child{border-bottom:0}
+  .mobar{display:flex; align-items:center; justify-content:center; gap:9px; position:fixed; inset-inline:0; bottom:0; z-index:70; min-height:58px; padding:9px 16px calc(9px + env(safe-area-inset-bottom)); background:var(--accent); color:#fff; font-weight:700; font-size:1rem; box-shadow:0 -8px 22px rgba(15,26,36,.14)}
+  .mobar:hover{text-decoration:none; background:var(--accent-dark)}
+  .mobar svg{width:20px; height:20px; flex:none}
+
+  .fold{border-top:1px solid var(--line); margin-top:14px}
+  .fold > summary{display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:46px; font-size:.9rem; font-weight:700; color:var(--accent-dark); cursor:pointer; list-style:none}
+  .fold > summary::after{content:"+"; font-size:1.2rem; line-height:1; color:var(--accent)}
+  .fold[open] > summary::after{content:"\2212"}
+  .fold .three,.fold .rows{border-top:0; margin-top:0; padding-top:2px; padding-bottom:14px}
 }
 </style>
 </head>
@@ -295,6 +325,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
       <a href="#faq">أسئلة</a>
       <a href="#contact">تواصل</a>
     </nav>
+    <button class="navtoggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="فتح القائمة"><span></span><span></span><span></span></button>
+    <nav class="mnav" id="mobileNav" aria-label="أقسام الموقع" hidden>
+      <a href="#services">الخدمات</a>
+      <a href="#work">أعمال</a>
+      <a href="#how">طريقة العمل</a>
+      <a href="#plans">الباقات</a>
+      <a href="#faq">أسئلة</a>
+      <a href="#contact">تواصل</a>
+    </nav>
   </div>
 </header>
 
@@ -303,7 +342,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
   <div class="wrap">
    <div class="hero-grid">
     <div class="hero-copy">
-    <h1>أتمتة تشتغل لوحدها، ومساعد ذكي يفهم شغلك.</h1>
+    <h1>أتمتة تشتغل لوحدها،<br>ومساعد ذكي يفهم شغلك.</h1>
     <p class="lead">أنا يوسف صابر، freelancer في الجيزة. أبني لشركات صغيرة ومتوسطة في مصر والخليج أنظمة أتمتة على n8n، ومساعدين ووكلاء ذكاء اصطناعي، ولوحات بيانات واعداد مواقع علي شوبيفاي — وأسلّمها شغالة مع شرح لكل خطوة.</p>
     <p class="who">بشتغل مع أصحاب أعمال وفرق صغيرة عندها مهام متكررة بتاخد وقت، وملفات مش مرتبة، وأسئلة عملاء بتتكرر كل يوم.</p>
     <div class="cta">
@@ -314,20 +353,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
       <a class="btn btn-ghost" href="#work">شوف أعمالي</a>
     </div>
     </div>
-    <div class="chat" id="chatDemo" aria-label="مثال محادثة مع المساعد">
+    <div class="chat" id="chatDemo" aria-label="مثال محادثة خدمة عملاء">
       <div class="chat-head">
-        <span class="chat-title">مساعد يوسف</span>
+        <span class="chat-title">مساعد خدمة العملاء</span>
         <span class="chat-badge">مثال</span>
         <button class="chat-toggle" type="button" aria-label="إيقاف المثال">إيقاف</button>
       </div>
       <div class="chat-body">
-        <div class="msg user">فاضل إيه النهارده؟</div>
-        <div class="msg bot">عندك اجتماع الساعة ٤، ومسودة رد على عميل مستنية موافقتك.</div>
-        <div class="msg user">حلّل لي BNB على 4 ساعات</div>
-        <div class="msg bot">التحليل جاهز: الاتجاه صاعد والزخم ضعيف. ده تحليل أرقام، مش توصية شراء أو بيع.</div>
+        <div class="msg user">بكام الجلسة؟</div>
+        <div class="msg bot">الجلسة ساعة كاملة، والسعر بيختلف حسب الباقة. تحب أبعتلك التفاصيل وأحجزلك ميعاد؟</div>
+        <div class="msg user">ابعتلي التفاصيل</div>
+        <div class="msg bot">بعتّهالك، وسجلت طلبك باسمك ورقمك. حد هيتواصل معاك لتأكيد الميعاد.</div>
+        <div class="sys">سجّل الطلب في Google Sheet</div>
+        <div class="sys">نبّه صاحب الشغل على واتساب</div>
         <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
-      <p class="chat-note">محادثة توضيحية قصيرة، مش محادثة حقيقية. اضغط على النافذة للإيقاف.</p>
+      <p class="chat-note">محادثة توضيحية قصيرة، مش محادثة حقيقية، والخطوتين اللي فوق بيتنفذوا لوحدهم. اضغط على النافذة للإيقاف.</p>
     </div>
    </div>
   </div>
@@ -354,33 +395,42 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
         <span class="num">01</span>
         <h3>أتمتة سير العمل بـ n8n</h3>
         <p class="desc">ربط الأدوات اللي بتشتغل عليها في مسار واحد يمشي لوحده، بدل ما تعيد نفس الخطوات كل يوم.</p>
+        <details class="fold" open>
+        <summary>تفاصيل الخدمة</summary>
         <dl class="three">
           <div><dt>أنت بتقدم إيه</dt><dd>المهمة المتكررة اللي بتاخد وقتك، والأدوات اللي بتستخدمها: بريد، شيت، واتساب، تليجرام.</dd></div>
           <div><dt>أنا بسلّم إيه</dt><dd>سير عمل شغال على n8n، فيه معالجة أخطاء وتنبيه لما يحصل عطل، وشرح مكتوب لكل خطوة.</dd></div>
           <div><dt>أنت بتملك إيه</dt><dd>السير نفسه على حسابك أو سيرفرك، تقدر تفتحه وتعدّل فيه، من غير ما تدفع اشتراك عندي.</dd></div>
         </dl>
+        </details>
       </article>
 
       <article class="svc">
         <span class="num">02</span>
         <h3>مساعدين ووكلاء AI</h3>
         <p class="desc">مساعد بيرد على العملاء أو بينفّذ مهام داخلية، مبني على معلوماتك أنت وبحدود واضحة.</p>
+        <details class="fold" open>
+        <summary>تفاصيل الخدمة</summary>
         <dl class="three">
           <div><dt>أنت بتقدم إيه</dt><dd>الأسئلة اللي بتتكرر، والمعلومات اللي المساعد لازم يعرفها، والقرارات اللي مش مسموح له بيها.</dd></div>
           <div><dt>أنا بسلّم إيه</dt><dd>مساعد على تليجرام أو واتساب أو موقعك، مربوط ببياناتك، وبيحوّل الحالة لشخص لما يلزم.</dd></div>
           <div><dt>أنت بتملك إيه</dt><dd>البوت والمفاتيح والمكان اللي بيشتغل عليه، وتقدر توقفه في أي وقت من غير إذني.</dd></div>
         </dl>
+        </details>
       </article>
 
       <article class="svc">
         <span class="num">03</span>
         <h3>Excel ولوحات البيانات والتقارير</h3>
         <p class="desc">تنظيم البيانات في ملف واحد مفهوم، ولوحة مؤشرات تبيّن الأرقام المهمة بدل ما تحسبها بإيدك.</p>
+        <details class="fold" open>
+        <summary>تفاصيل الخدمة</summary>
         <dl class="three">
           <div><dt>أنت بتقدم إيه</dt><dd>ملفاتك أو تقاريرك الحالية، ولو مش مرتبة مفيش مشكلة، وبنبدأ من اللي عندك.</dd></div>
           <div><dt>أنا بسلّم إيه</dt><dd>شيت منظّم ولوحة مؤشرات ورسوم، وتقرير بيتحدّث، مع شرح إزاي تحدّثه بنفسك.</dd></div>
           <div><dt>أنت بتملك إيه</dt><dd>ملف Excel عادي يفتح عندك من غير إضافات ولا برامج، وتقدر تعدّل فيه براحتك.</dd></div>
         </dl>
+        </details>
       </article>
     </div>
 
@@ -402,43 +452,55 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
 
     <div class="works">
       <article class="work">
-        <span class="tag">n8n · أتمتة</span>
-        <h3>نظام مراقبة السوق والتداول الورقي</h3>
-        <dl class="rows">
-          <div><dt>اللي عملته</dt><dd>نظام على n8n بيراقب BTC وETH وBNB كل 5 دقايق، وبيشغّل أربع استراتيجيات على نسختين: خام، ونسخة فيها فلاتر وحدود خطر.</dd></div>
-          <div><dt>إزاي بيشتغل</dt><dd>بيقرأ أسعار عامة، بيسجّل كل صفقة في حساب ورقي منفصل لكل استراتيجية، وبيبعت تقرير على تليجرام الصبح وبالليل، ومقارنة أسبوعية السبت.</dd></div>
-        </dl>
-        <p class="note">تداول ورقي فقط — مفيش فلوس حقيقية ولا حساب مرتبط.</p>
-      </article>
-
-      <article class="work">
         <span class="tag">AI · تليجرام</span>
         <h3>المساعد الشخصي على تليجرام</h3>
+        <details class="fold" open>
+        <summary>تفاصيل المشروع</summary>
         <dl class="rows">
           <div><dt>اللي عملته</dt><dd>بوت تليجرام بيرد بالصوت والنص، بيعمل مسودات إيميل، بيقرأ التقويم، وبيحفظ مهام وتذكيرات في شيت.</dd></div>
           <div><dt>إزاي بيشتغل</dt><dd>بيفهم الطلب، بينادي الأدوات اللي محتاجها، ومقيّد بحدود: مفيش إرسال ولا حذف، وأي حدث في التقويم بعد موافقة صريحة.</dd></div>
         </dl>
+        </details>
         <p class="note">أداة شخصية — بتشتغل على سيرفر خاص.</p>
-      </article>
-
-      <article class="work">
-        <span class="tag">تحليل · AI</span>
-        <h3>محلل السوق</h3>
-        <dl class="rows">
-          <div><dt>اللي عملته</dt><dd>سير عمل بيرجّع تحليل لعملة واحدة على أكتر من فريم، بمصادر مجانية بس ومن غير نموذج مدفوع.</dd></div>
-          <div><dt>إزاي بيشتغل</dt><dd>بيحسب RSI وMACD وبولينجر والمتوسطات وأنماط الشموع، وبيضيف الفاندنج والفائدة المفتوحة والخوف والطمع، والمساعد بيناديه من تليجرام لما الطلب يستدعي.</dd></div>
-        </dl>
-        <p class="note">قراءة أرقام وتحليل، مش توصية شراء أو بيع.</p>
       </article>
 
       <article class="work">
         <span class="tag">نماذج خدمات</span>
         <h3>خمسة نماذج لخدماتي</h3>
+        <details class="fold" open>
+        <summary>تفاصيل المشروع</summary>
         <dl class="rows">
           <div><dt>اللي عملته</dt><dd>نموذج لكل خدمة: تحويل PDF عربي، بطاقة أعمال، برنامج طباعة شيكات، تقرير شهادة SSL، وترجمة.</dd></div>
           <div><dt>إزاي بيشتغل</dt><dd>كل نموذج معاه ملف حقيقي مرفوع، تقدر تفتحه وتشوف المخرج قبل ما تطلب الخدمة.</dd></div>
         </dl>
+        </details>
         <a class="link" href="https://mostaql.com/u/joosa/portfolio" target="_blank" rel="noopener">افتح النماذج على مستقل ←</a>
+      </article>
+
+      <article class="work">
+        <span class="tag">n8n · أتمتة</span>
+        <h3>نظام مراقبة السوق والتداول الورقي</h3>
+        <details class="fold" open>
+        <summary>تفاصيل المشروع</summary>
+        <dl class="rows">
+          <div><dt>اللي عملته</dt><dd>نظام على n8n بيراقب BTC وETH وBNB كل 5 دقايق، وبيشغّل أربع استراتيجيات على نسختين: خام، ونسخة فيها فلاتر وحدود خطر.</dd></div>
+          <div><dt>إزاي بيشتغل</dt><dd>بيقرأ أسعار عامة، بيسجّل كل صفقة في حساب ورقي منفصل لكل استراتيجية، وبيبعت تقرير على تليجرام الصبح وبالليل، ومقارنة أسبوعية السبت.</dd></div>
+        </dl>
+        </details>
+        <p class="note">تداول ورقي فقط — مفيش فلوس حقيقية ولا حساب مرتبط.</p>
+      </article>
+
+      <article class="work">
+        <span class="tag">تحليل · AI</span>
+        <h3>محلل السوق</h3>
+        <details class="fold" open>
+        <summary>تفاصيل المشروع</summary>
+        <dl class="rows">
+          <div><dt>اللي عملته</dt><dd>سير عمل بيرجّع تحليل لعملة واحدة على أكتر من فريم، بمصادر مجانية بس ومن غير نموذج مدفوع.</dd></div>
+          <div><dt>إزاي بيشتغل</dt><dd>بيحسب RSI وMACD وبولينجر والمتوسطات وأنماط الشموع، وبيضيف الفاندنج والفائدة المفتوحة والخوف والطمع، والمساعد بيناديه من تليجرام لما الطلب يستدعي.</dd></div>
+        </dl>
+        </details>
+        <p class="note">قراءة أرقام وتحليل، مش توصية شراء أو بيع.</p>
       </article>
     </div>
   </div>
@@ -739,7 +801,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
 
   var chat=document.getElementById('chatDemo');
   if(chat){
-    var msgs=[].slice.call(chat.querySelectorAll('.msg'));
+    var msgs=[].slice.call(chat.querySelectorAll('.msg,.sys'));
     var typing=chat.querySelector('.typing');
     var toggle=chat.querySelector('.chat-toggle');
     var paused=false,timer=null,i=0;
@@ -799,7 +861,31 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
     c.addEventListener('click',function(){pick(Number(c.getAttribute('data-plan')));});
   });
   if(chips.length&&plans.length)pick(0);
+
+  var navBtn=document.querySelector('.navtoggle');
+  var mnav=document.getElementById('mobileNav');
+  if(navBtn&&mnav){
+    var closeNav=function(){mnav.hidden=true; navBtn.setAttribute('aria-expanded','false'); navBtn.setAttribute('aria-label','فتح القائمة');};
+    navBtn.addEventListener('click',function(){
+      var willOpen=mnav.hidden;
+      mnav.hidden=!willOpen;
+      navBtn.setAttribute('aria-expanded',String(willOpen));
+      navBtn.setAttribute('aria-label',willOpen?'غلق القائمة':'فتح القائمة');
+    });
+    [].forEach.call(mnav.querySelectorAll('a'),function(a){a.addEventListener('click',closeNav);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeNav();});
+  }
+
+  var folds=[].slice.call(document.querySelectorAll('.fold'));
+  var narrow=window.matchMedia('(max-width:760px)');
+  var syncFolds=function(){folds.forEach(function(f){f.open=!narrow.matches;});};
+  syncFolds();
+  if(narrow.addEventListener)narrow.addEventListener('change',syncFolds);
 })();
 </script>
+<a class="mobar" href="https://wa.me/201226664407?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9.%0A%D8%A7%D9%84%D9%85%D9%87%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%8A%20%D8%B9%D9%86%D8%AF%D9%8A%3A%20" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 0 16 8 8 0 0 1-4.2-1.2l-.4-.2-2.5.7.7-2.4-.2-.4A8 8 0 0 1 12 4Zm-3.1 4.3c-.2 0-.5.1-.7.4-.3.3-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.5 2.4 3.7 3.3 1.8.7 2.2.6 2.6.6.4 0 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3l-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-.9-.3-1.7-1-.6-.6-1-1.2-1.1-1.4-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3 0-.5l-.6-1.5c-.2-.4-.3-.4-.5-.4Z"/></svg>
+  كلمني على واتساب
+</a>
 </body>
 </html>
